@@ -2,15 +2,15 @@
 import re
 import datetime
 
-
 def validate_date(prompt):
+    pattern = r'^\d{4}-\d{2}-\d{2}$'
     while True:
         date_str = input(prompt)
-        try:
-            valid_date = datetime.datetime.strptime(date_str, "%Y-%m-%d")
-            return valid_date.strftime("%Y-%m-%d")
-        except Exception as e:
-            print("Error: Invalid format. Please use YYYY-MM-DD (with dashes).")
+            
+        if re.fullmatch(pattern, date_str):
+            return date_str
+            
+        print("Error: Invalid date format. Please use YYYY-MM-DD.")
 
 def validate_target(prompt):
     while True:
